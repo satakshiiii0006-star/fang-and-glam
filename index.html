@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#e63c8c" />
+  <meta name="description" content="Style original gothic-glam fashion dolls with layered makeup, dual-tone hair, outfits, accessories, Lookbook saves, and Runway Challenges." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fang & Glam" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png" />
+  <title>Fang &amp; Glam — Monster Fashion &amp; Makeup Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <div class="sparkle-field" id="sparkle-field"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="32" height="32">
+          <path d="M18 4 C10 4 5 10 5 17 C5 22 8 26 12 28 L12 31 Q18 33 24 31 L24 28 C28 26 31 22 31 17 C31 10 26 4 18 4 Z" fill="#f8eaf2" stroke="#180d22" stroke-width="2"/>
+          <ellipse cx="13" cy="18" rx="3.4" ry="4" fill="#180d22"/>
+          <ellipse cx="23" cy="18" rx="3.4" ry="4" fill="#180d22"/>
+          <path d="M18 21 L16 25 L20 25 Z" fill="#180d22"/>
+          <!-- Cute bow -->
+          <g transform="translate(24, 9) rotate(22)">
+            <path d="M0 0 C-7 -6 -10 2 -6 6 C-3 7 0 2 0 0 Z" fill="#e63c8c" stroke="#180d22" stroke-width="1.2"/>
+            <path d="M0 0 C7 -6 10 2 6 6 C3 7 0 2 0 0 Z" fill="#e63c8c" stroke="#180d22" stroke-width="1.2"/>
+            <circle cx="0" cy="1" r="2.2" fill="#180d22"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">Fang <span>&amp;</span> Glam</h1>
+        <p class="brand-sub">Monster Fashion &amp; Makeup Studio</p>
+      </div>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="Game mode">
+      <button id="mode-free" class="mode-pill is-active" type="button">✨ Free Style</button>
+      <button id="mode-challenge" class="mode-pill" type="button">🏆 Runway Challenge</button>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-undo" class="icon-btn" type="button" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+      <button id="btn-redo" class="icon-btn" type="button" title="Redo" aria-label="Redo">↷</button>
+      <button id="btn-random" class="action-chip" type="button" title="Surprise Me">🎲 Shuffle</button>
+      <button id="btn-sound" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+      <button id="btn-gallery" class="action-chip" type="button">📸 Lookbook <span id="gallery-count" class="badge-count">0</span></button>
+    </div>
+  </header>
+
+  <!-- Main Studio Workspace -->
+  <main class="studio-layout">
+    <!-- Left Rail: Character Selector -->
+    <aside class="ghoul-rail" aria-label="Choose a ghoul">
+      <div class="rail-label">Ghouls</div>
+      <div id="character-list" class="character-list"></div>
+      <div class="character-card-mini" id="character-bio"></div>
+    </aside>
+
+    <!-- Center Stage: Animated Fashion Doll -->
+    <section class="stage-section" aria-label="Dress-up stage">
+      <!-- Active Challenge Banner (hidden in Free Style) -->
+      <div id="challenge-banner" class="challenge-banner is-hidden">
+        <div class="challenge-info">
+          <div class="challenge-eyebrow">RUNWAY THEME</div>
+          <h2 id="challenge-title">Creepy-Cute Prom Queen</h2>
+          <p id="challenge-desc"></p>
+        </div>
+        <div class="challenge-controls">
+          <button id="btn-next-theme" class="mini-ghost-btn" type="button">↻ New Theme</button>
+          <button id="btn-submit-look" class="btn-primary glow-btn" type="button">Judge My Look! ★</button>
+        </div>
+      </div>
+
+      <div class="stage-frame" id="stage-frame">
+        <div class="stage-backdrop" id="stage-backdrop"></div>
+        <div class="stage-vignette"></div>
+
+        <!-- Floating Doll Container -->
+        <div class="doll-stage-wrap" id="doll-stage-wrap">
+          <div id="doll-mount" class="doll-mount"></div>
+          <div id="burst-layer" class="burst-layer" aria-hidden="true"></div>
+        </div>
+
+        <!-- Stage Camera / Pose Overlay -->
+        <div class="stage-hud-top">
+          <button id="btn-zoom" class="hud-pill" type="button" title="Toggle Makeup Close-Up">
+            🔍 Face Close-Up
+          </button>
+          <div class="pose-group" id="pose-group" aria-label="Doll pose"></div>
+        </div>
+
+        <div class="stage-hud-bottom">
+          <div class="bg-switcher" id="bg-switcher" aria-label="Stage backdrop"></div>
+          <div class="export-group">
+            <button id="btn-save-look" class="hud-cta" type="button">♥ Save Look</button>
+            <button id="btn-download" class="hud-cta accent" type="button">⬇ Photo PNG</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panel: Wardrobe & Makeup Vanity -->
+    <section class="vanity-panel" aria-label="Styling and makeup options">
+      <nav class="tab-bar" id="main-tabs" role="tablist">
+        <button class="tab-btn is-active" data-tab="makeup" type="button">💄 Makeup</button>
+        <button class="tab-btn" data-tab="hair" type="button">💇 Hair</button>
+        <button class="tab-btn" data-tab="outfits" type="button">👗 Clothes</button>
+        <button class="tab-btn" data-tab="shoes" type="button">👠 Shoes</button>
+        <button class="tab-btn" data-tab="extras" type="button">🎀 Extras</button>
+      </nav>
+
+      <div class="subtab-bar" id="subtab-bar"></div>
+
+      <div class="panel-scroll" id="panel-content"></div>
+    </section>
+  </main>
+
+  <!-- Runway Score Modal -->
+  <div id="modal-score" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="score-rank">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card score-card">
+      <button class="modal-close" data-close="modal-score" type="button" aria-label="Close">✕</button>
+      <div class="score-spotlight"></div>
+      <div class="score-eyebrow" id="score-theme-label">RUNWAY RESULTS</div>
+      <div class="score-stars" id="score-stars">★★★★★</div>
+      <div class="score-number"><span id="score-value">96</span><small>/100</small></div>
+      <h2 id="score-rank" class="score-rank">Fang-Tastic Icon!</h2>
+      <p id="score-comment" class="score-comment"></p>
+      <div class="score-tags" id="score-tags"></div>
+      <div class="modal-actions">
+        <button id="btn-score-save" class="action-chip" type="button">♥ Save to Lookbook</button>
+        <button id="btn-score-retry" class="mini-ghost-btn" type="button">Keep Styling</button>
+        <button id="btn-score-next" class="btn-primary" type="button">Next Theme →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lookbook Gallery Modal -->
+  <div id="modal-gallery" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card gallery-card">
+      <button class="modal-close" data-close="modal-gallery" type="button" aria-label="Close">✕</button>
+      <h2 id="gallery-title" class="gallery-title">My Haunted Lookbook</h2>
+      <p class="gallery-sub">Click any saved look to load it back onto the stage!</p>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="app-footer">
+    <span>Fang &amp; Glam Studio</span>
+    <span>•</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
